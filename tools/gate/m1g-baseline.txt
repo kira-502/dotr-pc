@@ -3,8 +3,11 @@
 # at zero: results no longer move with dotr.dll's code layout); lane G's oracle agrees with 8e104ef on all three.
 # Remade 19 Oct 2026 from lane/plat 7d540f2 (BUG-8: the camera yaw wrap rounds as on the EE; same winners, turns
 # and LP, frames +0/+4/+10, new state hashes; the oracle cannot judge rounding).
+# Seed 2 remade for BUG-2 (gen/rules.json, Ta_FinishMove): its old end, side 1 winning by reason 3 at turn 9 with
+# side 0 on 4000 LP, was side 0's deck leader deleted by an uninitialised target (tSide/tID 0, 0); it now ends on
+# LP (0 to 2300) at turn 10. Seeds 17 and 18 unchanged.
 # DotR.exe --boot --headless --fast --bot-duel <seed>. Seeds end in a win within 13 turns, both sides winning.
-seed 2: duel end: winner side 1, reason 3, turns 9, lp 4000 2300, frames 25409, hash 30f31090a27a9616
+seed 2: duel end: winner side 1, reason 0, turns 10, lp 0 2300, frames 31489, hash f8555bd392850ca4
 seed 17: duel end: winner side 1, reason 0, turns 13, lp 0 3700, frames 31943, hash 3b4c6f3d778c12ac
 seed 18: duel end: winner side 0, reason 0, turns 7, lp 4000 0, frames 23775, hash 3dd01347edc0576f
 # Speed: the game thread's own CPU time per duel field (bot duel "cpu:" line), recorded 18 Oct 2026 21:2x from main

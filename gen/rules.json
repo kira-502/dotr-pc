@@ -167,6 +167,12 @@
    "why": "see lSzBattle_DrawFakeShadow above",
    "old": "        func_0020AA30(saved, saved + 1);\n",
    "new": "        func_0020AA30(header.saved, header.saved + 1);\n"
+  },
+  {
+   "file": "rules_ta_finishmove.c",
+   "why": "Ta_FinishMove (BUG-2, a deck leader vanishing from the board): tSide/tID are set only when the destination square holds a unit (r >= 0), yet the battle-cleanup case 11 can KILL(tSide, tID) when it is empty. On the EE they live in $s0/$s1, which the sra/andi skip, so they keep the caller's: SzDuel_Act holds the duel block 0x00317490 in $s1 at both of its calls (0x1D1598, 0x1D5170), so tID is out of range and every lookup in KILL (SzDuel_GetCardInfo, SzDuel_GetUnitCardNo, Ta_GetUnitEffect, SzDuel_DelUnit, SzDuel_AddGrave, SzData_CalcExp) finds no unit: nothing happens. The PC build starts every local at 0 (-ftrivial-auto-var-init=zero), so there they were 0, 0: side 0's deck leader was deleted and the duel ended for side 1 (reason 3) at any life points (bot seed 3, frame 9212: Ta_FinishMove case 11 -> SzDuel_DelUnit(0, 0) at 4000 LP each). tID now starts as the EE's; $s0 varies by path, and any side with that tID finds no unit, so tSide starts as -1",
+   "old": "    r = SzDuel_GetMapUnitID(nX, nZ);\n    if (r >= 0) {\n        tSide = r >> 8;\n        tID = r & 0xff;\n    }",
+   "new": "    tSide = -1;\n    tID = 0x00317490;\n    r = SzDuel_GetMapUnitID(nX, nZ);\n    if (r >= 0) {\n        tSide = r >> 8;\n        tID = r & 0xff;\n    }"
   }
  ],
  "cut_why": "the PSS movie player (movie_play and everything only it reaches) is lane C movie/movie_play.c",
